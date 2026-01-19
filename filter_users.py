@@ -2,6 +2,9 @@ import json
 
 
 def filter_users_by_name(name):
+    """
+        return a list of user filtered by name
+    """
     with open("users.json", "r") as file:
         users = json.load(file)
 
@@ -12,6 +15,9 @@ def filter_users_by_name(name):
 
 
 def filter_by_age(age):
+    """
+        return a list of user filtered by age
+    """
     with open("users.json", "r") as file:
         users = json.load(file)
 
@@ -22,6 +28,9 @@ def filter_by_age(age):
 
 
 def filter_by_email(email):
+    """
+        return a list of user filtered by email
+    """
     with open("users.json", "r") as file:
         users = json.load(file)
 
@@ -31,8 +40,9 @@ def filter_by_email(email):
         print(user)
 
 
-if __name__ == "__main__":
-    filter_option = input("What would you like to filter by? (Currently, only 'name','age' and 'email' is supported): ").strip().lower()
+def main():
+    filter_option = input(
+        "What would you like to filter by? (Currently, only 'name','age' and 'email' is supported): ").strip().lower()
 
     if filter_option == "name":
         name_to_search = input("Enter a name to filter users: ").strip()
@@ -45,3 +55,7 @@ if __name__ == "__main__":
         filter_by_email(email_to_search)
     else:
         print("Filtering by that option is not yet supported.")
+
+
+if __name__ == "__main__":
+    main()
